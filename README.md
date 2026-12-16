@@ -1,20 +1,32 @@
 # MacFileFlow Releases
 
-Официальные готовые сборки нативной утилиты **MacFileFlow** для `macOS 14+` (`Apple Silicon / arm64`).
+Готовые сборки MacFileFlow — утилиты для строки меню macOS.
 
-- **Официальный сайт и загрузка:** https://macfileflow.pages.dev
-- **Страница релизов:** https://github.com/razrabmamockin-ux/macfileflow-releases/releases
+- [Сайт и загрузка](https://macfileflow.pages.dev)
+- [MacFileFlow 1.0.1, сборка 17](https://github.com/razrabmamockin-ux/macfileflow-releases/releases/tag/v1.0.1)
+- [Все выпуски](https://github.com/razrabmamockin-ux/macfileflow-releases/releases)
 
-## Установка на macOS
+## Установка
 
-1. Скачайте **`MacFileFlow-macos-arm64-*.dmg`** из [последнего релиза](https://github.com/razrabmamockin-ux/macfileflow-releases/releases/latest).
-2. Откройте `.dmg` и перетащите **`MacFileFlow.app`** в папку **`Программы` (`Applications`)**.
-3. Встроенный CLI `mff` уже находится внутри бандла (`MacFileFlow.app/Contents/MacOS/mff`) — симлинк `~/.local/bin/mff` и быстрые действия Finder можно установить в 1 клик через **Настройки… → Экосистема**.
+Скачайте DMG или обычный ZIP из последнего выпуска. Перенесите MacFileFlow.app
+в «Программы» (Applications), завершив ранее запущенное приложение перед заменой.
+Инструкции `INSTALL.md` и заметки о выпуске включены в архивы.
+После запуска ищите значок MacFileFlow в строке меню.
 
-### Первый запуск (ad-hoc подпись)
-Сборка подписана локально (`codesign --sign -`). Если macOS запросит подтверждение при первом открытии:
-- Нажмите **правой кнопкой мыши по `MacFileFlow.app` → Открыть**, или выполните в Терминале:
+Сборка предназначена для Apple Silicon / arm64 (M1 и новее). Заявленный минимум —
+macOS 14; отдельная проверка на реальной macOS 14 пока не проведена. Интерфейс —
+на русском языке. Инструменты WebP включены; для аудио и видео нужен внешний ffmpeg.
+Сборка подписана ad-hoc и не имеет Apple notarization. Если macOS блокирует запуск,
+сохраните предупреждение и [напишите разработчику](https://t.me/heisgraper).
 
-```bash
-xattr -cr /Applications/MacFileFlow.app
-```
+## Обновление установленной версии
+
+Начиная с 1.0.0 обновления доступны внутри приложения:
+**Настройки → Основные → Обновления → Проверить обновления…**.
+При включённых автоматических обновлениях приложение проверяет новые версии
+ежедневно, загружает их и устанавливает при выходе. Архив проверяется по подписи
+EdDSA. Настройки, история и резервные копии Undo сохраняются.
+
+`MacFileFlow-update-arm64-*.zip` предназначен для встроенного обновления.
+Для обычной установки используйте `MacFileFlow-macos-arm64-*.dmg` или `.zip`.
+Контрольные суммы архивов опубликованы в `SHA256SUMS.txt`.
